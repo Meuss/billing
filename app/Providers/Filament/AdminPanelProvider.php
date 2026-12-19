@@ -64,8 +64,9 @@ class AdminPanelProvider extends PanelProvider
                 'success' => Color::hex('#4fd18f'),
             ])
             ->font('Schibsted Grotesk', provider: LocalFontProvider::class)
-            ->brandLogo(asset('brand/logo-one-line-dark.svg'))
-            ->brandLogoHeight('2rem')
+            ->brandLogo(asset('brand/wordmark-dark.svg'))
+            // The SVG carries the kit's clear space: 2.5rem shows the wordmark about 23px tall.
+            ->brandLogoHeight('2.5rem')
             ->favicon(asset('brand/favicon.svg'))
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
