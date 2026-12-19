@@ -43,10 +43,11 @@ Personal freelance billing tool replacing Invoice Ninja. Single user (Thomas Mil
 
 ## Dashboard
 
-1. Unbilled work per Client: done-but-unbilled Task hours + amount, unbilled Expenses amount, total CHF.
-2. Recent Time Entries (latest 10) and Tasks in progress.
-3. Open (sent) and overdue Invoices with totals.
-4. Revenue paid this calendar year.
+1. Key figures: unbilled work total, open invoices total (with overdue count), revenue paid this calendar year.
+2. Unbilled work per Client: done-but-unbilled Task hours + amount, unbilled Expenses amount, total CHF.
+3. Tasks in progress.
+4. Recent Time Entries (latest 10).
+5. Open (sent) and overdue Invoices with totals.
 
 ## Tech
 

@@ -3,9 +3,9 @@
 use App\Domain\Invoicing\InvoiceService;
 use App\Domain\Reporting\UnbilledWork;
 use App\Enums\TaskStatus;
+use App\Filament\Widgets\KeyFigures;
 use App\Filament\Widgets\OpenInvoices;
 use App\Filament\Widgets\RecentTimeEntries;
-use App\Filament\Widgets\RevenueThisYear;
 use App\Filament\Widgets\TasksInProgress;
 use App\Filament\Widgets\UnbilledWorkTable;
 use App\Models\Client;
@@ -16,6 +16,7 @@ use App\Models\Task;
 use App\Models\TimeEntry;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Filament\Facades\Filament;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -109,9 +110,9 @@ test('revenue this year sums total_cents of invoices paid this calendar year', f
     dashInvoice($client, '2026-05-01', null, cancel: true);
     dashInvoice($client, '2026-06-01');               // sent, unpaid
 
-    expect(RevenueThisYear::paidThisYearCents())->toBe(24000);
+    expect(KeyFigures::paidThisYearCents())->toBe(24000);
 
-    Livewire::test(RevenueThisYear::class)->assertSee('CHF 240.00')->assertSee('2026');
+    Livewire::test(KeyFigures::class)->assertSee('CHF 240.00')->assertSee('2026');
 });
 
 test('open invoices widget lists sent and overdue, not paid/cancelled/draft', function () {
@@ -158,9 +159,33 @@ test('unbilled work widget renders client rows', function () {
     Livewire::test(UnbilledWorkTable::class)->assertSee('Acme')->assertSee('1:30')->assertSee('CHF 180.00');
 });
 
+test('key figures total the unbilled work and the open invoices', function () {
+    $client = Client::factory()->create();
+    dashInvoice($client, '2026-09-01');                 // overdue, 120.00
+    dashInvoice($client, '2026-09-02', '2026-09-05');   // paid
+    dashInvoice($client, '2026-11-10');                 // sent, 120.00
+    dashTask(Project::factory()->for($client)->create(['rate_cents' => 10000]), 90, TaskStatus::Done);          // 150.00
+    dashTask(Project::factory()->create(['rate_cents' => 10000]), 60, TaskStatus::Done);                        // 100.00
+    dashTask(Project::factory()->for($client)->create(['rate_cents' => 10000]), 60, TaskStatus::Cancelled);
+    Expense::factory()->for($client)->create(['billed_amount_cents' => 6000]);
+
+    Livewire::test(KeyFigures::class)
+        ->assertSeeInOrder(['Unbilled work', 'CHF 310.00', '2:30 h', 'Open invoices', 'CHF 240.00', '2 invoices, 1 overdue', 'Revenue paid in 2026', 'CHF 120.00']);
+});
+
+test('dashboard puts the key figures first and tasks in progress before recent time entries', function () {
+    expect(array_values(Filament::getWidgets()))->toBe([
+        KeyFigures::class,
+        UnbilledWorkTable::class,
+        TasksInProgress::class,
+        RecentTimeEntries::class,
+        OpenInvoices::class,
+    ]);
+});
+
 test('dashboard renders', function () {
     $this->get('/')->assertOk()
-        ->assertSeeLivewire(RevenueThisYear::class)
+        ->assertSeeLivewire(KeyFigures::class)
         ->assertSeeLivewire(UnbilledWorkTable::class)
         ->assertSeeLivewire(RecentTimeEntries::class)
         ->assertSeeLivewire(TasksInProgress::class)
