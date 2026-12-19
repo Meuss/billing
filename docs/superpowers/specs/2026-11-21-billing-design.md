@@ -7,10 +7,10 @@ Personal freelance billing tool replacing Invoice Ninja. Single user (Thomas Mil
 - **Client**: name, contact person (optional), address line 1, address line 2 (optional), postal code, city, country (default CH), email, phone (optional), website (optional), language (`fr` | `en`), notes (optional). Archivable.
 - **Project**: belongs to one Client; name; optional Project Rate; notes. Archivable. No per-task rates.
 - **Default Rate**: CHF 120/h, editable in settings. Project Rate overrides it.
-- **Task**: belongs to a Project; name; description (optional); status `todo` | `in_progress` | `done` | `billed`.
+- **Task**: belongs to a Project; name; description (optional); status `todo` | `in_progress` | `done` | `billed` | `cancelled`.
   - First Time Entry on a `todo` Task moves it to `in_progress`. Other transitions manual (except billed).
   - Invoiced as a whole. Adding to an Invoice → `billed`. Removed from a draft / Invoice deleted / Invoice cancelled → `done`.
-  - Any non-billed Task can be added to an Invoice.
+  - Any non-billed, non-cancelled Task can be added to an Invoice.
   - A billed Task takes no new Time Entries. While its Invoice is a draft its existing Time Entries stay editable (line totals follow live). Once sent: fully locked.
 - **Time Entry**: belongs to a Task; start (date+time), end (date+time), duration, description (optional).
   - Only the duration is required, picked from a select of 15-minute steps (`00:15`, `00:30`, … `12:00`).

@@ -10,11 +10,14 @@ use DomainException;
 
 class TimeEntryGuard
 {
-    /** A billed Task takes no new Time Entries, even while its Invoice is a draft. */
+    /** A billed Task takes no new Time Entries, even while its Invoice is a draft; nor does a cancelled one. */
     public static function assertCanAdd(Task $task): void
     {
         if ($task->status === TaskStatus::Billed) {
             throw new DomainException('This Task is billed; log further work on a new Task.');
+        }
+        if ($task->status === TaskStatus::Cancelled) {
+            throw new DomainException('This Task is cancelled; reopen it to log work.');
         }
     }
 

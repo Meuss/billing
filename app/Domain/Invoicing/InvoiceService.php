@@ -47,6 +47,9 @@ class InvoiceService
             if ($task->status === TaskStatus::Billed) {
                 throw new DomainException('The task is already billed.');
             }
+            if ($task->status === TaskStatus::Cancelled) {
+                throw new DomainException('The task is cancelled.');
+            }
 
             $line = $this->createLine($invoice, [
                 'type' => InvoiceLineType::Task,

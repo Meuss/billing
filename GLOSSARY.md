@@ -20,11 +20,14 @@ A body of work for one Client that groups Tasks. Either active or archived.
 A Project the freelancer no longer works on; kept for history.
 
 **Task**:
-A unit of work inside a Project, invoiced as a whole. Has a status: todo, in progress, done, or billed. It becomes in progress when its first Time Entry is logged.
+A unit of work inside a Project, invoiced as a whole. Has a status: todo, in progress, done, billed, or cancelled. It becomes in progress when its first Time Entry is logged.
 _Avoid_: Job, ticket
 
 **Billed Task**:
 A Task that has been put on an Invoice. It takes no further Time Entries; further work goes in a new Task. Leaving the Invoice returns it to done.
+
+**Cancelled Task**:
+A Task that will not be finished or invoiced. It takes no new Time Entries and cannot be put on an Invoice unless it is reopened.
 
 **Time Entry**:
 One period of work on a Task, with a start and an end on 5-minute marks and an optional description. Its duration is in 15-minute steps.

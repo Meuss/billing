@@ -86,7 +86,7 @@ class LinesRelationManager extends RelationManager
             ->label('Add tasks')
             ->icon(Heroicon::OutlinedClock)
             ->visible(fn (): bool => $this->invoice()->isDraft())
-            ->modalDescription('Non-billed tasks of this client\'s projects, archived ones included.')
+            ->modalDescription('Non-billed tasks of this client\'s projects, archived projects included. Cancelled tasks are left out.')
             ->schema(fn (): array => [
                 CheckboxList::make('tasks')
                     ->hiddenLabel()
@@ -158,11 +158,11 @@ class LinesRelationManager extends RelationManager
             )));
     }
 
-    /** All of the Client's non-billed Tasks, including those in archived Projects (Ruling R13), keyed by id. */
+    /** All of the Client's non-billed, non-cancelled Tasks, including those in archived Projects (Ruling R13), keyed by id. */
     protected function availableTasks(): Collection
     {
         return Task::query()
-            ->where('status', '!=', TaskStatus::Billed)
+            ->whereNotIn('status', [TaskStatus::Billed, TaskStatus::Cancelled])
             ->whereHas('project', fn (Builder $project) => $project->where('client_id', $this->invoice()->client_id))
             ->with(['project', 'timeEntries'])
             ->orderBy(Project::select('name')->whereColumn('projects.id', 'tasks.project_id'))
