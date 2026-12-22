@@ -79,31 +79,6 @@ body {
     --tw-ring-color: var(--brand-line);
 }
 
-/* Tasks in the sidebar: a primary button, set apart from the plain links. */
-.nav-tasks > .fi-sidebar-item-btn,
-.nav-tasks > .fi-sidebar-item-btn:is(:hover, :focus-visible) {
-    padding-block: 0.75rem;
-    background-color: var(--brand-accent);
-}
-
-.nav-tasks > .fi-sidebar-item-btn:hover {
-    background-color: #ff8a47;
-}
-
-.nav-tasks.fi-active > .fi-sidebar-item-btn {
-    box-shadow: inset 0 0 0 2px var(--brand-ink);
-}
-
-.nav-tasks .fi-sidebar-item-label,
-.nav-tasks .fi-sidebar-item-icon {
-    color: var(--brand-accent-ink) !important;
-}
-
-.nav-tasks .fi-sidebar-item-label {
-    font-size: 1rem;
-    font-weight: 700;
-}
-
 /* The running clock, under the top bar on every page. */
 .clock-bar-root {
     display: contents;

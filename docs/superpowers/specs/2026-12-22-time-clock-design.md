@@ -4,7 +4,7 @@ Status: approved by Thomas on 2026-12-22.
 
 ## Why
 
-Log time while working instead of reconstructing it, without forgetting a running clock. Tasks are used 90% of the time, so they lead the sidebar.
+Log time while working instead of reconstructing it, without forgetting a running clock. Tasks are used 90% of the time, so they sit near the top of the sidebar.
 
 ## Approaches
 
@@ -24,4 +24,4 @@ Log time while working instead of reconstructing it, without forgetting a runnin
 
 ## Sidebar
 
-Tasks first, as an orange button; Dashboard; then Work (Clients, Projects), Billing (Expenses, Invoices), Proposals (Estimates, Contracts), Settings (Billing, Documents).
+Dashboard, then Tasks (a plain entry: an orange button was tried and dropped), then Work (Clients, Projects), Billing (Expenses, Invoices), Proposals (Estimates, Contracts), Settings (Billing, Documents).
