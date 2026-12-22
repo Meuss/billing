@@ -2,6 +2,7 @@
 
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/livewire/**/*';
 
 /* Self-hosted brand fonts (resources/fonts). */
 @font-face {
@@ -76,4 +77,111 @@ body {
 .fi-ta-ctn,
 .fi-simple-main {
     --tw-ring-color: var(--brand-line);
+}
+
+/* Tasks in the sidebar: a primary button, set apart from the plain links. */
+.nav-tasks > .fi-sidebar-item-btn,
+.nav-tasks > .fi-sidebar-item-btn:is(:hover, :focus-visible) {
+    padding-block: 0.75rem;
+    background-color: var(--brand-accent);
+}
+
+.nav-tasks > .fi-sidebar-item-btn:hover {
+    background-color: #ff8a47;
+}
+
+.nav-tasks.fi-active > .fi-sidebar-item-btn {
+    box-shadow: inset 0 0 0 2px var(--brand-ink);
+}
+
+.nav-tasks .fi-sidebar-item-label,
+.nav-tasks .fi-sidebar-item-icon {
+    color: var(--brand-accent-ink) !important;
+}
+
+.nav-tasks .fi-sidebar-item-label {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* The running clock, under the top bar on every page. */
+.clock-bar-root {
+    display: contents;
+}
+
+.clock-bar {
+    position: sticky;
+    top: 4rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1.5rem;
+    background-color: var(--brand-surface);
+    border-bottom: 1px solid var(--brand-accent);
+}
+
+.clock-bar-dot {
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background-color: var(--brand-accent);
+    animation: clock-pulse 2s ease-in-out infinite;
+}
+
+@keyframes clock-pulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clock-bar-dot {
+        animation: none;
+    }
+}
+
+.clock-bar-time {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-bar-task {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.clock-bar-task a {
+    font-weight: 600;
+}
+
+.clock-bar-task a:hover {
+    text-decoration: underline;
+}
+
+.clock-bar-project {
+    margin-inline-start: 0.5rem;
+    color: var(--brand-muted);
+    font-size: 0.875rem;
+}
+
+.clock-bar-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 1rem;
+}
+
+@media (max-width: 40rem) {
+    .clock-bar {
+        padding-inline: 1rem;
+    }
+
+    .clock-bar-project {
+        display: none;
+    }
 }

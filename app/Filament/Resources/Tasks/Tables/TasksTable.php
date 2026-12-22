@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Tasks\Tables;
 
 use App\Enums\TaskStatus;
+use App\Filament\Resources\Tasks\ClockActions;
 use App\Support\Hours;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -17,7 +18,7 @@ class TasksTable
         return $table
             ->recordTitleAttribute('name')
             ->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn ($query) => $query->withSum('timeEntries as total_minutes', 'duration_minutes'))
+            ->modifyQueryUsing(fn ($query) => $query->withSum('timeEntries as total_minutes', 'duration_minutes')->with('runningClock'))
             ->columns([
                 TextColumn::make('name')->searchable()->sortable(),
                 ...($withProject ? [
@@ -34,8 +35,10 @@ class TasksTable
                 SelectFilter::make('status')->options(collect(TaskStatus::cases())->mapWithKeys(fn ($s) => [$s->value => $s->label()])->all()),
             ])
             ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+                ...ClockActions::make(short: true),
+                // Icons only: the clock button needs the room.
+                ViewAction::make()->iconButton()->tooltip('View'),
+                EditAction::make()->iconButton()->tooltip('Edit'),
             ]);
     }
 }

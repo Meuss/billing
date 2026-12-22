@@ -17,7 +17,7 @@ class ManageDocumentSettings extends SettingsPage
 {
     protected static string $settings = DocumentSettings::class;
 
-    protected static ?string $navigationLabel = 'Document settings';
+    protected static ?string $navigationLabel = 'Documents';
 
     protected static ?string $title = 'Document settings';
 

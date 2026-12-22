@@ -33,6 +33,10 @@ A Task that will not be finished or invoiced. It takes no new Time Entries and c
 One period of work on a Task, with a start and an end on 5-minute marks and an optional description. Its duration is in 15-minute steps.
 _Avoid_: Hours, log, timesheet row
 
+**Clock**:
+Measures work on a Task as it happens. Only one runs at a time. Stopping it creates a Time Entry once reviewed; discarding it creates none.
+_Avoid_: Timer, stopwatch
+
 **Default Rate**:
 The freelancer's standard hourly rate, used unless the Project has its own.
 

@@ -16,12 +16,15 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use UnitEnum;
 
 class EstimateResource extends Resource
 {
     protected static ?string $model = Estimate::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalculator;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Proposals';
 
     protected static ?int $navigationSort = 6;
 

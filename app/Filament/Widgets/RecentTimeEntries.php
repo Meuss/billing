@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Filament\Resources\Tasks\TaskResource;
+use App\Filament\Support\RefreshesWithClock;
 use App\Models\TimeEntry;
 use App\Support\Hours;
 use Filament\Tables\Columns\TextColumn;
@@ -11,6 +12,8 @@ use Filament\Widgets\TableWidget;
 
 class RecentTimeEntries extends TableWidget
 {
+    use RefreshesWithClock;
+
     protected static ?int $sort = 4;
 
     protected int|string|array $columnSpan = 'full';

@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Tasks\Schemas;
 
+use App\Domain\Time\TaskClock;
 use App\Enums\TaskStatus;
 use App\Models\Task;
+use Closure;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -22,6 +24,11 @@ class TaskForm
                 ->options(TaskStatus::manualOptions())
                 ->default(TaskStatus::Todo->value)
                 ->required()
+                ->rule(fn (?Model $record): Closure => function (string $attribute, mixed $value, Closure $fail) use ($record): void {
+                    if ($value === TaskStatus::Cancelled->value && $record instanceof Task && app(TaskClock::class)->isRunningOn($record)) {
+                        $fail('The clock is running on this task. Stop it first.');
+                    }
+                })
                 // A billed Task keeps its status; invoicing alone moves it.
                 ->disabled(fn (?Model $record): bool => $record instanceof Task && $record->status === TaskStatus::Billed)
                 ->dehydrated(fn (?Model $record): bool => ! ($record instanceof Task && $record->status === TaskStatus::Billed)),

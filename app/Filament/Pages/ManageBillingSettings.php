@@ -18,7 +18,7 @@ class ManageBillingSettings extends SettingsPage
 {
     protected static string $settings = BillingSettings::class;
 
-    protected static ?string $navigationLabel = 'Billing settings';
+    protected static ?string $navigationLabel = 'Billing';
 
     protected static ?string $title = 'Billing settings';
 

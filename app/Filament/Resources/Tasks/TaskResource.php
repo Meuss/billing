@@ -12,6 +12,7 @@ use App\Filament\Resources\Tasks\Schemas\TaskInfolist;
 use App\Filament\Resources\Tasks\Tables\TasksTable;
 use App\Models\Task;
 use BackedEnum;
+use Filament\Navigation\NavigationItem;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -23,9 +24,18 @@ class TaskResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = -10; // above the Dashboard (-2)
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    /** Styled as a button in theme.css: this is where most of the work happens. */
+    public static function getNavigationItems(): array
+    {
+        return array_map(
+            fn (NavigationItem $item): NavigationItem => $item->extraAttributes(['class' => 'nav-tasks']),
+            parent::getNavigationItems(),
+        );
+    }
 
     public static function form(Schema $schema): Schema
     {

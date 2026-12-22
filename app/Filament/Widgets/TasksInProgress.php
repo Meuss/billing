@@ -4,6 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Enums\TaskStatus;
 use App\Filament\Resources\Tasks\TaskResource;
+use App\Filament\Support\RefreshesWithClock;
 use App\Models\Task;
 use App\Support\Hours;
 use Filament\Tables\Columns\TextColumn;
@@ -12,6 +13,8 @@ use Filament\Widgets\TableWidget;
 
 class TasksInProgress extends TableWidget
 {
+    use RefreshesWithClock;
+
     protected static ?int $sort = 3;
 
     protected int|string|array $columnSpan = 'full';
