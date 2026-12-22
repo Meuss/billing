@@ -6,15 +6,13 @@ use App\Enums\DiscountType;
 use App\Enums\InvoiceLineType;
 use App\Models\Invoice;
 use App\Models\InvoiceLine;
-use App\Settings\BillingSettings;
-use Dompdf\Dompdf;
-use Dompdf\Options;
+use App\Support\PdfRenderer;
+use DomainException;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Renders the branded Invoice PDF with dompdf (ADR 0001).
+ * Renders the branded Invoice PDF.
  *
  * A draft is rendered from live data with a watermark. An issued Invoice is rendered once, from its
  * frozen line values, when it is sent; afterwards it is only ever served from the stored file.
@@ -25,37 +23,22 @@ class InvoicePdf
 
     public const DIRECTORY = 'invoices';
 
-    public function __construct(private BillingSettings $settings) {}
+    public function __construct(private PdfRenderer $renderer) {}
 
     /** The PDF bytes. */
     public function render(Invoice $invoice, bool $draft): string
     {
-        $fontCache = storage_path('fonts');
-        File::ensureDirectoryExists($fontCache);
-        $tempDir = storage_path('app/dompdf-tmp');
-        File::ensureDirectoryExists($tempDir);
-
-        $dompdf = new Dompdf(new Options([
-            'fontDir' => $fontCache,
-            'fontCache' => $fontCache,
-            'tempDir' => $tempDir,
-            'chroot' => [resource_path('fonts/pdf'), public_path('brand')],
-            'isRemoteEnabled' => false,
-            'isFontSubsettingEnabled' => true,
-            'defaultFont' => 'Schibsted Grotesk',
-            'defaultPaperSize' => 'a4',
-        ]));
-        $dompdf->loadHtml(view('pdf.invoice', $this->viewData($invoice, $draft))->render());
-        $dompdf->render();
-
-        return $dompdf->output();
+        return $this->renderer->render('pdf.invoice', $this->viewData($invoice, $draft));
     }
 
     /** Renders the issued Invoice and keeps it under invoices/{number}.pdf on the private disk; returns the path. */
     public function store(Invoice $invoice): string
     {
         $path = self::DIRECTORY.'/'.$invoice->number.'.pdf';
-        Storage::disk(self::DISK)->put($path, $this->render($invoice, draft: false));
+        // The disk reports a failed write by returning false; throwing undoes the send.
+        if (! Storage::disk(self::DISK)->put($path, $this->render($invoice, draft: false))) {
+            throw new DomainException('The PDF could not be saved.');
+        }
         $invoice->forceFill(['pdf_path' => $path])->save();
 
         return $path;
@@ -82,10 +65,8 @@ class InvoicePdf
         return [
             'invoice' => $invoice,
             'client' => $invoice->client,
-            'sender' => $this->settings,
             'draft' => $draft,
             'locale' => $locale,
-            'iban' => self::formatIban($this->settings->sender_iban),
             'projectGroups' => $lines->where('type', InvoiceLineType::Task)
                 ->groupBy(fn (InvoiceLine $line) => $line->project_id)
                 ->map(fn (Collection $group) => ['name' => $group->first()->project?->name, 'lines' => $group->values()])
@@ -94,8 +75,6 @@ class InvoicePdf
             'itemLines' => $lines->where('type', InvoiceLineType::Item)->values(),
             'totals' => InvoiceTotals::for($invoice),
             'discountLabel' => self::discountLabel($invoice, $locale),
-            'logo' => public_path('brand/logo-color.png'),
-            'fonts' => resource_path('fonts/pdf'),
         ];
     }
 

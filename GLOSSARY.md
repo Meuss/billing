@@ -103,3 +103,22 @@ The freelancer's own identity as printed on Invoices: name, address, contact det
 
 **QR-bill**:
 The Swiss payment slip attached to an Invoice (planned).
+
+### Estimates and contracts
+
+**Estimate**:
+A priced proposal to a Client: Work sections, Costs, and what is not included. Status: draft, sent, accepted, or declined. Numbered `E-YYYY-NNN` when sent.
+_Avoid_: Quote, offer
+
+**Cost**:
+Something the Client pays for besides Work, such as hosting, either one-off or yearly. One-off and yearly totals are never added together.
+_Avoid_: Expense (a cost already paid by the freelancer)
+
+**Checklist**:
+The things to think about in an Estimate. Each item is undecided, covered, not included, or not relevant. Only "not included" items are printed.
+
+**Contract**:
+The agreement created from an accepted Estimate: the same scope and prices, plus dates, Clauses and signatures. Status: draft, sent, signed, or cancelled. Numbered `C-YYYY-NNN` when sent. An Estimate has at most one.
+
+**Clause**:
+One titled term of a Contract, in the freelancer's own wording. Left out of the PDF while it has no text.

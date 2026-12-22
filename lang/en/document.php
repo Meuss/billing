@@ -1,0 +1,31 @@
+<?php
+
+// Estimate and Contract PDF copy, English.
+return [
+    'estimate' => 'Estimate',
+    'contract' => 'Contract',
+    'draft' => 'Draft',
+    'watermark' => 'DRAFT',
+    'for' => 'For',
+    'number' => 'Number',
+    'date' => 'Date',
+    'work' => 'Work',
+    'hours' => 'Hours',
+    'rate' => 'Rate',
+    'per_hour' => '/h',
+    'amount' => 'Amount',
+    'costs' => 'Costs',
+    'one_off' => 'One-off',
+    'yearly' => 'Yearly',
+    'one_off_total' => 'One-off total',
+    'yearly_total' => 'Yearly total',
+    'not_included' => 'Not included',
+    'valid_until' => 'Valid until',
+    'between' => 'Between',
+    'and' => 'and',
+    'start' => 'Start',
+    'delivery' => 'Delivery',
+    'terms' => 'Terms',
+    'place_and_date' => 'Place and date',
+    'signature' => 'Signature',
+];

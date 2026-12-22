@@ -31,7 +31,7 @@ class Client extends Model
         // Projects, Tasks and Time Entries go by FK cascade; Expenses are deleted as models so their receipts go too.
         static::deleting(function (Client $client): void {
             if (! $client->canBeDeleted()) {
-                throw new DomainException('A client with invoices cannot be deleted; archive it instead.');
+                throw new DomainException('A client with invoices or estimates cannot be deleted; archive it instead.');
             }
             $client->expenses()->get()->each->delete();
         });
@@ -52,7 +52,12 @@ class Client extends Model
         return $this->hasMany(Invoice::class);
     }
 
-    /** False once any Invoice, or any Invoice Line via its Projects, Tasks or Expenses, references it. */
+    public function estimates(): HasMany
+    {
+        return $this->hasMany(Estimate::class);
+    }
+
+    /** False once any Invoice or Estimate (every Contract has one), or any Invoice Line via its Projects, Tasks or Expenses, references it. */
     public function canBeDeleted(): bool
     {
         if (! $this->exists) {
@@ -60,6 +65,7 @@ class Client extends Model
         }
 
         return ! $this->invoices()->exists()
+            && ! $this->estimates()->exists()
             && ! InvoiceLine::query()
                 ->where(fn (Builder $lines) => $lines
                     ->whereIn('project_id', $this->projects()->select('id'))

@@ -1,6 +1,7 @@
 <?php
 
 use App\Settings\BillingSettings;
+use App\Settings\DocumentSettings;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelSettings\SettingsCasts\DataCast;
 use Spatie\LaravelSettings\SettingsCasts\DateTimeInterfaceCast;
@@ -16,6 +17,7 @@ return [
      */
     'settings' => [
         BillingSettings::class,
+        DocumentSettings::class,
     ],
 
     /*

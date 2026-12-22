@@ -14,8 +14,8 @@ use App\Models\TimeEntry;
 use App\Models\User;
 use App\Settings\BillingSettings;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Storage;
-use Smalot\PdfParser\Parser;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
@@ -24,14 +24,6 @@ beforeEach(function () {
     $this->travelTo(CarbonImmutable::parse('2026-11-21 12:00'));
     Storage::fake('local');
 });
-
-/** Extracted text with whitespace collapsed, lowercased: dompdf may uppercase labels and split runs. */
-function pdfText(string $bytes): string
-{
-    $text = (new Parser)->parseContent($bytes)->getText();
-
-    return mb_strtolower(preg_replace('/\s+/u', ' ', $text));
-}
 
 /**
  * A draft with a project group (3 time entries, 7:15 h at CHF 120), an expense (49.90),
@@ -149,4 +141,14 @@ test('guest cannot download pdf', function () {
     $invoice = pdfSampleInvoice();
 
     get(route('invoices.pdf', $invoice))->assertRedirect();
+});
+
+test('sending is undone when the pdf cannot be saved', function () {
+    $invoice = pdfSampleInvoice();
+    $disk = Mockery::mock(Filesystem::class);
+    $disk->shouldReceive('put')->andReturnFalse();
+    Storage::shouldReceive('disk')->andReturn($disk);
+
+    expect(fn () => app(InvoiceService::class)->markSent($invoice, CarbonImmutable::today()))->toThrow(DomainException::class, 'The PDF could not be saved.');
+    expect($invoice->fresh()->isDraft())->toBeTrue()->and($invoice->fresh()->number)->toBeNull();
 });

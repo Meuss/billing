@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Smalot\PdfParser\Parser;
 use Tests\TestCase;
 
 /*
@@ -44,7 +45,10 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/** Extracted text with whitespace collapsed, lowercased: dompdf may uppercase labels and split runs. */
+function pdfText(string $bytes): string
 {
-    // ..
+    $text = (new Parser)->parseContent($bytes)->getText();
+
+    return mb_strtolower(preg_replace('/\s+/u', ' ', $text));
 }

@@ -1,7 +1,7 @@
 # Billing
 
 Personal freelance billing tool: Clients, Projects, Tasks, Time Entries,
-Expenses, and branded CHF Invoices as PDF. Single user with required 2FA.
+Expenses, and branded Invoices, Estimates and Contracts as PDF. Single user with required 2FA.
 
 - Production: https://billing.thomasmiller.ch (Infomaniak shared hosting)
 - Local: https://billing.test (Flock; PHP 8.5 from `.flockrc`, Node 26 from `.nvmrc`)
@@ -27,7 +27,7 @@ Every push to `master` runs `.github/workflows/deploy.yml` (or run it by hand: A
    of the code → `migrate --force` → `optimize` → `filament:optimize` → `artisan up`.
    The server CLI PHP is `/opt/php8.5/bin/php` (plain `php` on the server may be another version).
 
-**Never touched by a deploy** (server-owned): `.env`, `storage/` (issued invoice PDFs, receipts,
+**Never touched by a deploy** (server-owned): `.env`, `storage/` (issued invoice, estimate and contract PDFs, receipts,
 logs, font cache) and Infomaniak's `.user.ini` / `public/.infomaniak-maintenance.html`.
 
 If a deploy fails midway the site stays in maintenance mode on purpose: fix and re-run, or SSH in

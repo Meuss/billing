@@ -1,0 +1,31 @@
+<?php
+
+// Estimate and Contract PDF copy, French.
+return [
+    'estimate' => 'Devis',
+    'contract' => 'Contrat',
+    'draft' => 'Brouillon',
+    'watermark' => 'BROUILLON',
+    'for' => 'Pour',
+    'number' => 'Numéro',
+    'date' => 'Date',
+    'work' => 'Prestations',
+    'hours' => 'Heures',
+    'rate' => 'Tarif',
+    'per_hour' => '/h',
+    'amount' => 'Montant',
+    'costs' => 'Coûts',
+    'one_off' => 'Une fois',
+    'yearly' => 'Par an',
+    'one_off_total' => 'Total du projet',
+    'yearly_total' => 'Total par an',
+    'not_included' => 'Non compris',
+    'valid_until' => "Valable jusqu'au",
+    'between' => 'Entre',
+    'and' => 'et',
+    'start' => 'Début',
+    'delivery' => 'Livraison',
+    'terms' => 'Conditions',
+    'place_and_date' => 'Lieu et date',
+    'signature' => 'Signature',
+];
